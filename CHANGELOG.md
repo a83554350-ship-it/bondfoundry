@@ -76,6 +76,7 @@ Notable changes to BondFoundry. The format follows
 
 ### Fixed
 
+- Desk analytics module notes now describe per-currency settlement lag and holiday calendar (USD T+1, EUR T+2), the `settlement_date` override, and that currencies outside the conventions table need an explicit date, instead of the stale T+2-weekdays/no-holiday-calendar wording (#350).
 - Move base Kubernetes manifests into `deploy/kubernetes/base/`, replace deprecated `commonLabels` with `labels` (`includeSelectors: true`), fix overlay `configMapGenerator` namespace matching and production migration-job reference, and verify base and overlays in CI with `kubectl kustomize` ([#357](https://github.com/esploro-group/bondfoundry/issues/357)).
 - The desk QuantLib cross-check prices bonds longer than a year with a flat yield, instead of returning "time is past max curve time" (#10).
 - bondfoundry-notifications decodes the `framework_ref` and `request_payload` JSONB columns, so Slack and Teams messages render without an `AttributeError` (#311).

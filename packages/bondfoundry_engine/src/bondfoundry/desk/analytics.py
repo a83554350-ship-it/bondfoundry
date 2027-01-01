@@ -21,8 +21,10 @@ Model notes (also surfaced in every result under ``model``):
   day-count basis. A flat yield is a one-point curve.
 - Par quotes bootstrap continuous zeros with a separate discount clock.
   Shocks move zero rates, not the original coupon quotes.
-- Settlement defaults to valuation date + 2 weekdays (no holiday calendar).
-  Asset swaps instead require settlement and use ACT/365 for curve times.
+- Settlement defaults to the per-currency lag and holiday calendar
+  (USD T+1, EUR T+2). Pass ``settlement_date`` to override it; currencies
+  outside the conventions table need an explicit date. Asset swaps instead
+  require settlement and use ACT/365 for curve times.
 - Prices are per 100 face. DV01 and P&L are scaled to ``notional``
   (face amount, in bond currency). Key-rate durations bump one curve node
   at a time, so with a flat yield there is a single bucket.
